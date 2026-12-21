@@ -5,16 +5,28 @@
     ],
     "subtitle": "beaconated.subtitles.block.vibranium.place"
   },
+  "block.vibranium_block.break": {
+    "sounds": [
+      "beaconated:block/vibranium_break"
+    ],
+    "subtitle": "beaconated.subtitles.block.vibranium.break"
+  },
   "block.vibranium_block.step": {
     "sounds": [
       "beaconated:block/vibranium_step"
     ],
     "subtitle": "beaconated.subtitles.block.vibranium.step"
   },
-  "item.sharp_sweep": {
+  "item.scythe_slash": {
     "sounds": [
-      "beaconated:item/sharp_sweep"
+      "beaconated:item/scythe_slash"
     ],
-    "subtitle": "beaconated.subtitles.item.sharp_sweep"
+    "subtitle": "beaconated.subtitles.item.scythe_slash"
+  },
+  "item.fast_slash": {
+    "sounds": [
+      "beaconated:item/fast_slash"
+    ],
+    "subtitle": "beaconated.subtitles.item.scythe_slash"
   }
 }

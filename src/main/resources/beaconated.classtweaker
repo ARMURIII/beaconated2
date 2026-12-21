@@ -1,0 +1,5 @@
+classTweaker v2 named
+
+accessible class net/minecraft/client/gui/hud/InGameHud$HeartType
+extendable class net/minecraft/entity/attribute/EntityAttributeModifier
+extend-enum net/minecraft/component/type/AttributeModifiersComponent$Display$Type BEACONATED_PENDANT

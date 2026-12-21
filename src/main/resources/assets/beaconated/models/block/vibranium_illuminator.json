@@ -2,6 +2,6 @@
   "credit": "Made with Blockbench",
   "parent": "beaconated:block/vibranium_machinery",
   "textures": {
-    "all": "beaconated:block/vibranium_illuminator"
+    "icon": "beaconated:block/vibranium_illuminator"
   }
 }

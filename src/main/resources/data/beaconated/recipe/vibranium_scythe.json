@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "vvv",
+    "v /",
+    "  /"
+  ],
+  "key": {
+    "v": "beaconated:vibranium_ingot",
+    "/": "minecraft:stick"
+  },
+  "result": {
+    "id": "beaconated:vibranium_scythe",
+    "count": 1
+  }
+}

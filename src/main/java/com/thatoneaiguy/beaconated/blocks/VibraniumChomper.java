@@ -1,38 +1,36 @@
 package com.thatoneaiguy.beaconated.blocks;
 
-import com.thatoneaiguy.beaconated.blocks.entities.VibraniumIlluminatorBlockEntity;
-import com.thatoneaiguy.beaconated.blocks.entities.VibraniumChomperBlockEntity;
-import com.thatoneaiguy.beaconated.init.BeaconatedBlockEntities;
-import net.minecraft.block.BlockEntityProvider;
-import net.minecraft.block.BlockRenderType;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockWithEntity;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityTicker;
-import net.minecraft.block.entity.BlockEntityType;
+import com.thatoneaiguy.beaconated.init.BeaconatedItems;
+import net.minecraft.block.*;
+import net.minecraft.entity.mob.EvokerFangsEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
-import org.jetbrains.annotations.Nullable;
 
-public class VibraniumChomper extends BlockWithEntity implements BlockEntityProvider {
+public class VibraniumChomper extends VibraniumMachineryBlock implements BeaconMachinery {
     public VibraniumChomper(Settings settings) {
         super(settings);
     }
 
-    @Override
-    public BlockRenderType getRenderType(BlockState state) {
-        return BlockRenderType.MODEL;
-    }
-
-    @Nullable
-    @Override
-    public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
-        return new VibraniumChomperBlockEntity(pos, state);
-    }
-
-    @Nullable
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return checkType(type, BeaconatedBlockEntities.CHOMPER, VibraniumChomperBlockEntity::tick);
+    public void tick(World world, BlockPos blockPos, BlockState blockState, int intensity) {
+        if (intensity <= 0)
+            return;
+        if ((world.getTime()+blockPos.hashCode()) % Math.floor(25/MathHelper.sqrt(intensity)) == 0)
+            world.getPlayers().forEach(player -> {
+                if (player.getBlockPos().isWithinDistance(blockPos, 32*intensity)) {
+                    if (BeaconatedItems.VIBRANIUM_PENDANT.equipped(player)) {
+                        var chomper = new EvokerFangsEntity(world, player.getX(), player.getY(), player.getZ(), world.getRandom().nextBetween(-180,180),0,null);
+                        var y = player.getY();
+                        if (!player.isOnGround()) {
+                            var pos = player.getBlockPos();
+                            while (!world.isOutOfHeightLimit(pos) && world.isAir(pos))
+                                pos = pos.down();
+                            y = pos.up().getY();
+                        }
+                        chomper.setPosition(player.getX(), y, player.getZ());
+                        world.spawnEntity(chomper);
+                    }
+                }
+            });
     }
 }

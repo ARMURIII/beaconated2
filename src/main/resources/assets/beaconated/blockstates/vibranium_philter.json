@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "down=false": {
+      "model": "beaconated:block/vibranium_philter"
+    },
+    "down=true": {
+      "model": "beaconated:block/vibranium_philter_connected"
+    }
+  }
+}

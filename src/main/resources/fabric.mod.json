@@ -3,17 +3,17 @@
 	"id": "beaconated",
 	"version": "${version}",
 	"name": "Beaconated",
-	"description": "Machinery mod that revolves around vibranium! Beaconated inc. (C) is not responsible for poisoning, biting, and harvesting.",
+	"description": "Machinery mod that revolves around beacon!\n Beaconated inc. (C) is not responsible for poisoning, biting, nor dismemberment.",
 	"authors": [
-		"thatoneaiguy (everest)"
-	],
-	"contributors": [
+		"thatoneaiguy (everest)",
+		"Kognition",
 		"ARMURIII"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
+	"contributors": [
+		"Horse",
+		"Gnampf"
+	],
+	"contact": {},
 	"license": "CC BY-NC-SA 4.0 DEED",
 	"icon": "assets/beaconated/icon.png",
 	"environment": "*",
@@ -31,14 +31,11 @@
 	"mixins": [
 		"beaconated.mixins.json"
 	],
-	"accessWidener" : "beaconated.accesswidener",
+	"accessWidener" : "beaconated.classtweaker",
 	"depends": {
-		"fabricloader": ">=0.14.22",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "MY MODS"
 	}
 }

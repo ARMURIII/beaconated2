@@ -4,50 +4,53 @@ import com.thatoneaiguy.beaconated.Beaconated;
 import com.thatoneaiguy.beaconated.blocks.VibraniumBlock;
 import com.thatoneaiguy.beaconated.blocks.VibraniumIlluminator;
 import com.thatoneaiguy.beaconated.blocks.VibraniumChomper;
-import com.thatoneaiguy.beaconated.blocks.VibraniumPhiltre;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import com.thatoneaiguy.beaconated.blocks.VibraniumPhilter;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Rarity;
+
+import java.util.function.Function;
 
 
 public class BeaconatedBlocks {
 
-    public static final Block VIBRANIUM_BLOCK = registerBlock("vibranium_block",
-            new VibraniumBlock(FabricBlockSettings.create().requiresTool().strength(50.0F, 1200.0F).sounds(BlockSoundGroup.NETHERITE)));
+    public static final Block VIBRANIUM_BLOCK = registerBlock("vibranium_block",VibraniumBlock::new,
+            AbstractBlock.Settings.create().requiresTool().strength(10, 180).sounds(Beaconated.VIBRANIUM));
 
-    public static final Block VIBRANIUM_CASING = registerBlock("vibranium_casing",
-            new Block(FabricBlockSettings.create().requiresTool().strength(25.0F, 1200.0F).sounds(BlockSoundGroup.WOOD)));
+    public static final Block VIBRANIUM_ILLUMINATOR = registerBlock("vibranium_illuminator",VibraniumIlluminator::new,
+            AbstractBlock.Settings.create().requiresTool().strength(5, 120)
+                    .sounds(Beaconated.VIBRANIUM).luminance(ignored->10));
 
-    public static final Block VIBRANIUM_BULB = registerBlock("vibranium_bulb",
-            new Block(FabricBlockSettings.create().requiresTool().strength(50.0F, 1200.0F).sounds(BlockSoundGroup.NETHERITE).luminance(15)));
+    public static final Block VIBRANIUM_CHOMPER = registerBlock("vibranium_chomper",VibraniumChomper::new,
+            AbstractBlock.Settings.create().requiresTool().strength(5, 120).sounds(Beaconated.VIBRANIUM));
 
-    public static final Block VIBRANIUM_ILLUMINATOR = registerBlock("vibranium_illuminator",
-            new VibraniumIlluminator(FabricBlockSettings.create().requiresTool().strength(50.0F, 1200.0F).sounds(BlockSoundGroup.NETHERITE).luminance(10)));
+    public static final Block VIBRANIUM_PHILTER = registerBlock("vibranium_philter",VibraniumPhilter::new,
+            AbstractBlock.Settings.create().requiresTool().strength(5, 120).sounds(Beaconated.VIBRANIUM));
 
-    public static final Block VIBRANIUM_CHNOMPNER = registerBlock("vibranium_chnompner",
-            new VibraniumChomper(FabricBlockSettings.create().requiresTool().strength(50.0F, 1200.0F).sounds(BlockSoundGroup.NETHERITE)));
+    @SuppressWarnings("unused")
+    private static Block registerBlock(String name, AbstractBlock.Settings settings) {
+        return registerBlock(name,Block::new,settings);
+    }
 
-    public static final Block VIBRANIUM_PHILTRE = registerBlock("vibranium_philtre",
-            new VibraniumPhiltre(FabricBlockSettings.create().requiresTool().strength(50.0F, 1200.0F).sounds(BlockSoundGroup.NETHERITE)));
-
-    private static Block registerBlock(String name, Block block) {
+    private static Block registerBlock(String name, Function<AbstractBlock.Settings, Block> factory, AbstractBlock.Settings settings) {
+        var block = factory.apply(settings.registryKey(RegistryKey.of(RegistryKeys.BLOCK,Beaconated.id(name))));
         registerBlockItem(name, block);
-        return Registry.register(Registries.BLOCK, new Identifier(Beaconated.MOD_ID, name), block);
+        return Registry.register(Registries.BLOCK, Beaconated.id(name), block);
     }
 
     private static void registerBlockItem(String name, Block block) {
-        Registry.register(Registries.ITEM, new Identifier(Beaconated.MOD_ID, name),
-                new BlockItem(block, new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+        var key = RegistryKey.of(RegistryKeys.ITEM, Beaconated.id(name));
+        Registry.register(Registries.ITEM, key,
+                new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey().rarity(Rarity.UNCOMMON).fireproof().registryKey(key)));
     }
 
-    public static void registerModBlocks() {
-        Beaconated.LOGGER.debug("Turning the cogs!");
+    public static void register() {
     }
 }
 

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "vvv",
+    "iti",
+    "vvv"
+  ],
+  "key": {
+    "v": "beaconated:vibranium_ingot",
+    "i": "minecraft:iron_ingot",
+    "t": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "id": "beaconated:vibranium_chomper",
+    "count": 1
+  }
+}

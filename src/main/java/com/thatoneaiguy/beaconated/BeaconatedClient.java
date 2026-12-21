@@ -1,41 +1,58 @@
 package com.thatoneaiguy.beaconated;
 
-import com.thatoneaiguy.beaconated.entity.ChnompnerRenderer;
+import com.eightsidedsquare.zine.client.atlas.AtlasEvents;
+import com.eightsidedsquare.zine.client.atlas.ConnectedTexturesAtlasSource;
+import com.eightsidedsquare.zine.client.item.ItemModelEvents;
+import com.eightsidedsquare.zine.client.model.ModelEvents;
 import com.thatoneaiguy.beaconated.init.BeaconatedBlocks;
+import com.thatoneaiguy.beaconated.network.ItemJugglingTargetPayload;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.model.ModelLoadingRegistry;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.util.ModelIdentifier;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.minecraft.client.data.*;
+import net.minecraft.client.render.BlockRenderLayer;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.Identifier;
-import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
-
-import static com.thatoneaiguy.beaconated.Beaconated.DOT;
-import static com.thatoneaiguy.beaconated.Beaconated.SPARK;
 
 public class BeaconatedClient implements ClientModInitializer {
 
-    public static final Identifier PENDANT = new Identifier("beaconated", "textures/gui/solidified_hearts.png");
-
     @Override
     public void onInitializeClient() {
-
-        // lodestone particles
-        ParticleFactoryRegistry.getInstance().register(SPARK, LodestoneWorldParticleType.Factory::new);
-        ParticleFactoryRegistry.getInstance().register(DOT, LodestoneWorldParticleType.Factory::new);
-
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutoutMipped(),
-                BeaconatedBlocks.VIBRANIUM_BULB,
-                BeaconatedBlocks.VIBRANIUM_BLOCK,
-                BeaconatedBlocks.VIBRANIUM_CASING,
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT,
                 BeaconatedBlocks.VIBRANIUM_ILLUMINATOR,
-                BeaconatedBlocks.VIBRANIUM_CHNOMPNER,
-                BeaconatedBlocks.VIBRANIUM_PHILTRE
+                BeaconatedBlocks.VIBRANIUM_CHOMPER
+        );
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.TRANSLUCENT,
+                BeaconatedBlocks.VIBRANIUM_PHILTER
         );
 
-        EntityRendererRegistry.register(Beaconated.CHNOMPNER_ENTITY_TYPE, ChnompnerRenderer::new);
+        AtlasEvents.modifySourcesEvent(Identifier.ofVanilla("blocks")).register(sources ->
+            sources.add(new ConnectedTexturesAtlasSource(Beaconated.id("block/vibranium_block")))
+        );
+        ModelEvents.ADD_UNBAKED.register(modelCollector ->
+            Models.CUBE_ALL.upload(BeaconatedBlocks.VIBRANIUM_BLOCK, TextureMap.all(TextureMap.getSubId(BeaconatedBlocks.VIBRANIUM_BLOCK, "_all")), modelCollector)
+        );
+        ItemModelEvents.ADD_UNBAKED.register(assetCollector ->
+            assetCollector.accept(BeaconatedBlocks.VIBRANIUM_BLOCK.asItem(), ItemModels.basic(ModelIds.getBlockModelId(BeaconatedBlocks.VIBRANIUM_BLOCK)))
+        );
 
+        ClientPlayNetworking.registerGlobalReceiver(
+                ItemJugglingTargetPayload.ID, (payload, context) -> {
+                    //noinspection resource
+                    var world = context.client().world;
+                    if (world != null) {
+                        var entity = world.getEntity(payload.id());
+                        if (entity == null)
+                            return;
+                        var distance = Math.floor(entity.getEntityPos().distanceTo(payload.pos()));
+                        var count = 5;
+                        for (int i = 0; i < distance*count; i++) {
+                            var pos = entity.getEntityPos().lerp(payload.pos(),i/distance/count);
+                            world.addParticleClient(ParticleTypes.CRIT,pos.x,pos.y,pos.z,0,0.125,0);
+                        }
+                        entity.refreshPositionAfterTeleport(payload.pos());
+                        entity.setVelocity(payload.velocity());
+                    }
+        });
     }
 }

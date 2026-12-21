@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "s s",
+    " v "
+  ],
+  "key": {
+    "s": "minecraft:string",
+    "v": "beaconated:vibranium_ingot"
+  },
+  "result": {
+    "id": "beaconated:vibranium_pendant",
+    "count": 1
+  }
+}

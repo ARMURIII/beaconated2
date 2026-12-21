@@ -1,41 +1,57 @@
 package com.thatoneaiguy.beaconated.blocks;
 
-import com.thatoneaiguy.beaconated.blocks.entities.VibraniumBlockEntity;
-import com.thatoneaiguy.beaconated.blocks.entities.VibraniumChomperBlockEntity;
-import com.thatoneaiguy.beaconated.blocks.entities.VibraniumPhiltreBlockEntity;
-import com.thatoneaiguy.beaconated.init.BeaconatedBlockEntities;
-import com.thatoneaiguy.beaconated.init.BeaconatedBlocks;
+import com.thatoneaiguy.beaconated.mixin.accessor.ServerWorldAccessor;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityTicker;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.item.Item;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LightningEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import org.jetbrains.annotations.Nullable;
 
-public class VibraniumBlock extends BlockWithEntity implements BlockEntityProvider {
+public class VibraniumBlock extends Block implements BeaconMachinery {
+
     public VibraniumBlock(Settings settings) {
         super(settings);
     }
 
-    @Override
-    public BlockRenderType getRenderType(BlockState state) {
-        return BlockRenderType.MODEL;
+    public void tick(World world, BlockPos blockPos, BlockState blockState, int intensity) {
+        tickVibraniumBlocks(world,blockPos,blockState,intensity);
+        propagate(world,blockPos,blockState,intensity);
     }
 
-    @Nullable
-    @Override
-    public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
-        return new VibraniumBlockEntity(pos, state);
+    public void propagate(World world, BlockPos pos, @SuppressWarnings("unused") BlockState state, int intensity) {
+        if (world.getBlockState(pos.up()).getBlock() instanceof BeaconMachinery machinery) {
+            machinery.tick(world, pos.up(), world.getBlockState(pos.up()),intensity-1);
+        } else {
+            if (intensity < 4)
+                return;
+            Vec3d centerPos = pos.toCenterPos();
+            if (world.getTime() % Math.floor((40/MathHelper.sqrt(intensity))) == 0 && world.random.nextInt(4) == 0) {
+                LightningEntity lightning = new LightningEntity(EntityType.LIGHTNING_BOLT, world);
+                if (world instanceof ServerWorld serverWorld)
+                    centerPos = ((ServerWorldAccessor)serverWorld).beaconated$getLightningRodPos(pos).map(BlockPos::toCenterPos).orElse(centerPos);
+                lightning.setPosition(centerPos);
+                world.spawnEntity(lightning);
+            }
+        }
     }
 
-    @Nullable
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return checkType(type, BeaconatedBlockEntities.BLOCK, VibraniumBlockEntity::tick);
+    protected void tickVibraniumBlocks(World world, BlockPos blockPos, BlockState blockState, int intensity) {
+        propagateBlock(world, blockPos.north(), blockState, intensity);
+        propagateBlock(world, blockPos.north().east(), blockState, intensity);
+        propagateBlock(world, blockPos.east(), blockState, intensity);
+        propagateBlock(world, blockPos.south().east(), blockState, intensity);
+        propagateBlock(world, blockPos.south(), blockState, intensity);
+        propagateBlock(world, blockPos.south().west(), blockState, intensity);
+        propagateBlock(world, blockPos.west(), blockState, intensity);
+        propagateBlock(world, blockPos.north().west(), blockState, intensity);
+    }
+
+    protected static void propagateBlock(World world, BlockPos blockPos, BlockState blockState, int intensity) {
+        if (world.getBlockState(blockPos).getBlock() instanceof VibraniumBlock machinery && !(world.getBlockState(blockPos.down()).getBlock() instanceof VibraniumBlock))
+            machinery.propagate(world, blockPos, blockState, intensity);
     }
 }
 

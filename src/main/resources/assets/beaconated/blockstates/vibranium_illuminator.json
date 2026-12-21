@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "down=false": {
       "model": "beaconated:block/vibranium_illuminator"
+    },
+    "down=true": {
+      "model": "beaconated:block/vibranium_illuminator_connected"
     }
   }
 }

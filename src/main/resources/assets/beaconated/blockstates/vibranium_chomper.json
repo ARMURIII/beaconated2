@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "down=false": {
+      "model": "beaconated:block/vibranium_chomper"
+    },
+    "down=true": {
+      "model": "beaconated:block/vibranium_chomper_connected"
+    }
+  }
+}

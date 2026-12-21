@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "beaconated:block/vibranium_block"
+      "fabric:type": "zine:connected",
+      "base_texture": "beaconated:block/vibranium_block",
+      "fancy": true
     }
   }
 }

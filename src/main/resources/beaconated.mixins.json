@@ -1,15 +1,29 @@
 {
   "required": true,
   "package": "com.thatoneaiguy.beaconated.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_22",
   "mixins": [
+    "AttributeModifiersComponentMixin",
+    "BeaconBlockEntityMixin",
+    "EnchantmentHelperMixin",
+    "EnchantmentScreenHandlerMixin",
+    "EntityMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
     "PlayerEntityMixin",
-    "StatusEffectUtilMixin"
+    "PlayerInventoryMixin",
+    "StatusEffectUtilMixin",
+    "accessor.BeaconBlockEntityAccessor",
+    "accessor.BeaconBlockEntityAccessor$BeaconBlockEntityBeamSegmentAccessor",
+    "accessor.ServerWorldAccessor",
+    "client.ConnectedBlockStateModelMixin"
   ],
   "client": [
-    "client.AbstractInventoryScreenMixin",
-    "client.HudMixin",
-    "client.PlayerEntityRendererMixin"
+    "accessor.ClientPlayerEntityAccessor",
+    "client.BeaconBlockEntityRendererMixin",
+    "client.BipedEntityModelMixin",
+    "client.InGameHudMixin",
+    "client.StatusEffectsDisplayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

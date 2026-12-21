@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "vvv",
+    "ili",
+    "vvv"
+  ],
+  "key": {
+    "v": "beaconated:vibranium_ingot",
+    "i": "minecraft:iron_ingot",
+    "l": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "beaconated:vibranium_illuminator",
+    "count": 1
+  }
+}

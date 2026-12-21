@@ -2,23 +2,30 @@
   "advancements.nether.obtain_vibranium.description": "Obtain Vibranium",
   "advancements.nether.obtain_vibranium.title": "Pass the butter",
 
-  "beaconated.subtitles.item.sharp_sweep": "Sharp Sweep",
+  "beaconated.subtitles.item.scythe_slash": "Scythe Slash",
+  "beaconated.subtitles.block.vibranium.place": "Block Placed",
+  "beaconated.subtitles.block.vibranium.break": "Block Broken",
+  "beaconated.subtitles.block.vibranium.step": "Footsteps",
+
+  "enchantment.beaconated.juggling": "Juggling",
+  "enchantment.beaconated.juggling.desc": "Reaping items sends them to the nearest mob dealing damage.",
 
   "block.beaconated.vibranium_block": "Vibranium Block",
   "block.beaconated.vibranium_casing": "Vibranium Casing",
   "block.beaconated.vibranium_bulb": "Vibranium Bulb",
   "block.beaconated.vibranium_illuminator": "Vibranium Illuminator",
-  "block.beaconated.vibranium_chnompner": "Vibranium Chnompner",
-  "block.beaconated.vibranium_philtre": "Vibranium Philtre",
+  "block.beaconated.vibranium_chomper": "Vibranium Chomper",
+  "block.beaconated.vibranium_philter": "Vibranium Philter",
 
   "effect.beaconated.solidified_heart": "Solidified Heart",
   "effect.beaconated.solidified_heart.pendant": "Until Unequipped",
-  "effect.duration.assassination": "%s's Death",
 
   "item.beaconated.vibranium_ingot": "Vibranium Ingot",
   "item.beaconated.vibranium_pendant": "Vibranium Pendant",
-  "item.beaconated.guilded_diary": "Guilded Diary",
-  "item.beaconated.harvest_scythe": "Harvest Scythe",
+  "item.beaconated.gilded_diary": "Gilded Diary",
+  "item.beaconated.vibranium_scythe": "Vibranium Scythe",
+  "attribute.modifier.pendant_addition": "(+%s)",
+  "attribute.modifier.pendant_substraction": "(-%s)",
 
   "itemGroup.beaconated.beaconated": "Beaconated"
 }

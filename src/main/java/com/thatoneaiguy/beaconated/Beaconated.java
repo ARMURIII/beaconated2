@@ -1,21 +1,18 @@
 package com.thatoneaiguy.beaconated;
 
-import com.thatoneaiguy.beaconated.datagen.BeaconatedRecipeGenerator;
-import com.thatoneaiguy.beaconated.entity.Chnompner;
 import com.thatoneaiguy.beaconated.init.*;
+import com.thatoneaiguy.beaconated.network.ItemJugglingTargetPayload;
+import com.thatoneaiguy.beaconated.network.ReapingTargetPayload;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
-import net.minecraft.entity.EntityDimensions;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.SpawnGroup;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import team.lodestar.lodestone.systems.particle.world.type.LodestoneWorldParticleType;
 
 public class Beaconated implements ModInitializer {
 
@@ -23,36 +20,43 @@ public class Beaconated implements ModInitializer {
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final SoundEvent ITEM_SHARP_ATTACK = registerSound("item.sharp_sweep");
+	public static final SoundEvent ITEM_SCYTHE_SLASH = registerSound("item.scythe_slash");
+	public static final SoundEvent ITEM_FAST_SLASH = registerSound("item.fast_slash");
 
-	// lodestone particles
-	public static LodestoneWorldParticleType SPARK = new LodestoneWorldParticleType();
-	public static LodestoneWorldParticleType DOT = new LodestoneWorldParticleType();
+	public static final SoundEvent VIBRANIUM_BLOCK_BREAK = registerSound("block.vibranium_block.break");
+	public static final SoundEvent VIBRANIUM_BLOCK_PLACE = registerSound("block.vibranium_block.place");
+	public static final SoundEvent VIBRANIUM_BLOCK_STEP = registerSound("block.vibranium_block.step");
 
-	public static final EntityType<Chnompner> CHNOMPNER_ENTITY_TYPE = Registry.register(Registries.ENTITY_TYPE,
-			new Identifier(MOD_ID, "chnompner"),
-			FabricEntityTypeBuilder.<Chnompner>create(SpawnGroup.MISC, Chnompner::new)
-					.dimensions(EntityDimensions.fixed(0.5F, 0.75F))
-					.fireImmune()
-					.trackRangeBlocks(4).trackedUpdateRate(10)
-					.build());
+	public static final BlockSoundGroup VIBRANIUM =
+			new BlockSoundGroup(1f, 1f,
+					VIBRANIUM_BLOCK_BREAK,
+					VIBRANIUM_BLOCK_STEP,
+					VIBRANIUM_BLOCK_PLACE,
+					VIBRANIUM_BLOCK_BREAK,
+					VIBRANIUM_BLOCK_PLACE
+			);
 
 	@Override
 	public void onInitialize() {
+		PayloadTypeRegistry.playS2C().register(
+				ItemJugglingTargetPayload.ID,
+				ItemJugglingTargetPayload.CODEC
+		);
+		PayloadTypeRegistry.playC2S().register(
+				ReapingTargetPayload.ID,
+				ReapingTargetPayload.CODEC
+		);
 
-		// lodestone particles
-		SPARK = Registry.register(Registries.PARTICLE_TYPE, id("pixel"), SPARK);
-		DOT = Registry.register(Registries.PARTICLE_TYPE, id("dot"), DOT);
+		ServerPlayNetworking.registerGlobalReceiver(
+				ReapingTargetPayload.ID, (payload, context) ->
+					BeaconatedItems.VIBRANIUM_SCYTHE.useServer(context.player().getEntityWorld(),context.player(),payload.hand(),payload.entities())
+		);
 
-		BeaconatedItems.registerModItems();
-
-		BeaconatedItemGroup.registerModItemGroup();
-
-		BeaconatedBlocks.registerModBlocks();
-
-		BeaconatedBlockEntities.registerBlockEntities();
-
-		BeaconatedEffects.registerStatusEffect();
+		BeaconatedEnchantments.register();
+		BeaconatedItems.register();
+		BeaconatedItemGroup.register();
+		BeaconatedBlocks.register();
+		BeaconatedEffects.register();
 
 		LOGGER.info("Building the machinery");
 	}

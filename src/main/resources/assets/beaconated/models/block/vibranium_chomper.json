@@ -1,0 +1,7 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "beaconated:block/vibranium_machinery",
+	"textures": {
+		"icon": "beaconated:block/vibranium_chnompner"
+	}
+}

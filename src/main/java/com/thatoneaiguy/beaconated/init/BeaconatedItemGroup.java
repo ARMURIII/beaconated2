@@ -10,23 +10,21 @@ import net.minecraft.text.Text;
 
 public class BeaconatedItemGroup {
 
+    @SuppressWarnings("unused")
     public static final ItemGroup BEACONATED = Registry.register(Registries.ITEM_GROUP,
             Beaconated.id("beaconated"),
             FabricItemGroup.builder().displayName(Text.of("Beaconated"))
-                    .icon(() -> new ItemStack(BeaconatedItems.VIBRANIUM_INGOT)).entries((displayContext, entries) -> {
+                    .icon(() -> new ItemStack(BeaconatedItems.VIBRANIUM_INGOT)).entries((_, entries) -> {
                         entries.add(BeaconatedItems.VIBRANIUM_INGOT);
                         entries.add(BeaconatedItems.VIBRANIUM_PENDANT);
-                        entries.add(BeaconatedItems.HARVEST_SCYTHE);
-                        entries.add(BeaconatedItems.GUILDED_DIARY);
+                        entries.add(BeaconatedItems.VIBRANIUM_SCYTHE);
+                        entries.add(BeaconatedItems.GILDED_DIARY);
                         entries.add(BeaconatedBlocks.VIBRANIUM_BLOCK);
-                        entries.add(BeaconatedBlocks.VIBRANIUM_CASING);
-                        entries.add(BeaconatedBlocks.VIBRANIUM_BULB);
-                        entries.add(BeaconatedBlocks.VIBRANIUM_CHNOMPNER);
-                        entries.add(BeaconatedBlocks.VIBRANIUM_PHILTRE);
+                        entries.add(BeaconatedBlocks.VIBRANIUM_CHOMPER);
+                        entries.add(BeaconatedBlocks.VIBRANIUM_PHILTER);
                         entries.add(BeaconatedBlocks.VIBRANIUM_ILLUMINATOR);
                     }).build());
 
-    public static void registerModItemGroup() {
-        Beaconated.LOGGER.debug("Registering item group for" + Beaconated.MOD_ID);
+    public static void register() {
     }
 }
