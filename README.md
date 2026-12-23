@@ -1,44 +1,43 @@
-![Logo](https://github.com/aconite-studios/beaconated/blob/master/beaconated.png?raw=true)
+![Logo](https://github.com/ARMURIII/beaconated2/blob/1.21.11/beaconated.png?raw=true)
 
-### A Fabric mod that adds machinery based on Beacons.
-The mod adds a new alloy: Vibranium. This new alloy can be used to make machines that can defend you or give you effects.
+### A Fabric mod that adds machinery powered by beacons.
+The mod adds a new alloy: Vibranium. This new alloy can be used to make machines powered by beacons.
 
-# Current Features
+---
+# Current Features :
 ### Vibranium
-- Vibranium can be obtained with four Netherite Ingots and four Golden Ingots
-- They can be used in all of the mod's crafting recipes
-### Vibranium Bulb
-- Vibranium Bulbs are both a light source and a power source
-- Putting them below a machinery item will activate it
+- Vibranium can be obtained with one netherite scrap and three Golden Ingots
+- They are used in all the mod's crafting recipes ![](https://github.com/ARMURIII/beaconated2/blob/master/beaconated.png?raw=true)
+### Vibranium Block
+- A beacon beam will stop on the block, powering it. The vibranium block will then conduct the power.
+- To increase the range of the beacon, you can arrange the vibranium blocks into an upside down beacon, each layer is +10 blocks in every direction.
+
 ### Vibranium Illuminator
-- Vibranium Illuminators are one of this mod's machines, it can be used like a beacon that gives you effects
-- Any player in a beacon radius of a powered Illuminator will start glowing
-- Will also create end rod particles in the radius of the glowing
-### Vibranium Chnompner
-- Any player in a beacon radius will be bitten every three seconds
+- Any nearby player will gain glowing. Radius varies
+### Vibranium Chomper
+- Any nearby player will be bitten by an Evoker fang. Radius and frequency vary
+### Vibranium Philter
+- Any nearby player will be given a random bad potion effect. Radius varies
+
+*All machinery needs to be powered by a beacon, either directly powered by it, or powered by. They will only target player wearing a Vibranium Pendant*
+
 ### Vibranium Pendant
-- Comically simple, if you have this vibranium does nothing to you
+- Machinery can only target player wearing the pendant
+### Gilded Diary
+- Can be enchanted like a regular book, however, it only gives treasure enchantments including curses.
 ### Harvest Scythe
 - Big scythe
-- Improves with the pendant
+- Improves with the Vibranium Illuminator
 
+---
 # FAQ
 
-**Q: Can I port this mod to Forge?**
-
-**A: Yes, but** you must provide credits to me, and I will not answer questions about the Forge port.
-
-**Q: Can I port this mod to Bedrock?**
-
-**A: Yes**, I am fine with you making a version of this mod for Minecraft Bedrock edition.
-
-**Q: Can you backport this mod to 1.x? When will you update to 1.x?**
+**Q: Can you backport this mod to 1.x? When will you update to 26.x?**
 
 **A: No.** I mod Minecraft as a hobby with very limited time. Therefore, I will not backport this mod to older versions of Minecraft, and I will update it to future versions when I feel like it. Don't come begging.
 
 **Q: Can I include this mod in a modpack?**
 
-**A: Yes, you can.** Go ahead, don't bother asking. Please, however, provide credit and a link to the Modrinth project page.
+**A: Yes, you can.** Go ahead, don't bother asking. Please, however, provide credit in any way, as a link in the mod page, or my name in the credits, etc... It's for you to figure it out.
 
-
-###### Copyright (C) 2023 thatoneaiguy
+###### Copyright © 2026 ARMURIII

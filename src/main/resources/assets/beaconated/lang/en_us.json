@@ -1,6 +1,6 @@
 {
-  "advancements.nether.obtain_vibranium.description": "Obtain Vibranium",
-  "advancements.nether.obtain_vibranium.title": "Pass the butter",
+  "advancements.nether.get_vibranium.description": "Obtain Vibranium",
+  "advancements.nether.get_vibranium.title": "Pass The Butter",
 
   "beaconated.subtitles.item.scythe_slash": "Scythe Slash",
   "beaconated.subtitles.block.vibranium.place": "Block Placed",
@@ -20,7 +20,13 @@
   "effect.beaconated.solidified_heart": "Solidified Heart",
   "effect.beaconated.solidified_heart.pendant": "Until Unequipped",
 
+  "trim_material.beaconated.vibranium": "Vibranium",
   "item.beaconated.vibranium_ingot": "Vibranium Ingot",
+  "item.beaconated.vibranium_upgrade_smithing_template": "Vibranium Upgrade",
+  "item.beaconated.smithing_template.vibranium_upgrade.applies_to": "Diamond Equipment",
+  "item.beaconated.smithing_template.vibranium_upgrade.ingredients": "Vibranium Ingot",
+  "item.beaconated.smithing_template.vibranium_upgrade.base_slot_description": "Add diamond hoe",
+  "item.beaconated.smithing_template.vibranium_upgrade.additions_slot_description": "Add Vibranium Ingot",
   "item.beaconated.vibranium_pendant": "Vibranium Pendant",
   "item.beaconated.gilded_diary": "Gilded Diary",
   "item.beaconated.vibranium_scythe": "Vibranium Scythe",

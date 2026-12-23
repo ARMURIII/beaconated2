@@ -50,13 +50,13 @@ public class BipedEntityModelMixin<T extends BipedEntityRenderState> {
     @ModifyConstant(method = "setAngles(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",constant = @Constant(floatValue = 0.4F,ordinal = 0))
     private float beaconated$sneakingRightArmNoClip(float constant, @Local(argsOnly = true) T biped) {
         if (biped.getItemStackForArm(Arm.RIGHT).isOf(BeaconatedItems.VIBRANIUM_SCYTHE))
-            return constant-.8f;
+            return constant-.9f;
         return constant;
     }
     @ModifyConstant(method = "setAngles(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",constant = @Constant(floatValue = 0.4F,ordinal = 1))
     private float beaconated$sneakingLeftArmNoClip(float constant, @Local(argsOnly = true) T biped) {
         if (biped.getItemStackForArm(Arm.LEFT).isOf(BeaconatedItems.VIBRANIUM_SCYTHE))
-            return constant-.8f;
+            return constant-.9f;
         return constant;
     }
 }

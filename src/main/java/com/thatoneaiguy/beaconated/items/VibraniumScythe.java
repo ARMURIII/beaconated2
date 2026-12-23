@@ -227,7 +227,8 @@ public class VibraniumScythe extends Item {
             }
             target.damage(world, user.getDamageSources().playerAttack(user), MathHelper.sqrt(
                     item.getStack().getCount() * (64f / item.getStack().getMaxCount())
-            )*1.5f);
+                    )*1.25f
+            );
             world.playSound(null, user.getX(), user.getY(), user.getZ(), Beaconated.VIBRANIUM_BLOCK_PLACE, user.getSoundCategory(), 1.5f, 3);
 
             return true;

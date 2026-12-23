@@ -18,7 +18,7 @@ public class VibraniumIlluminator extends VibraniumMachineryBlock implements Bea
             return;
         if (!world.isClient())
             world.getPlayers().forEach(player -> {
-                if (player.getBlockPos().isWithinDistance(blockPos, 32*intensity)) {
+                if (player.getBlockPos().isWithinDistance(blockPos, 16*intensity)) {
                     if (BeaconatedItems.VIBRANIUM_PENDANT.equipped(player)) {
                         player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 5, 0, true, true));
                         player.addStatusEffect(new StatusEffectInstance(BeaconatedEffects.SOLIDIFIED_HEART, 10, 0, true, true));

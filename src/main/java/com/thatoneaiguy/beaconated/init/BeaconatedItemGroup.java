@@ -16,6 +16,7 @@ public class BeaconatedItemGroup {
             FabricItemGroup.builder().displayName(Text.of("Beaconated"))
                     .icon(() -> new ItemStack(BeaconatedItems.VIBRANIUM_INGOT)).entries((_, entries) -> {
                         entries.add(BeaconatedItems.VIBRANIUM_INGOT);
+                        entries.add(BeaconatedItems.VIBRANIUM_UPGRADE_SMITHING_TEMPLATE);
                         entries.add(BeaconatedItems.VIBRANIUM_PENDANT);
                         entries.add(BeaconatedItems.VIBRANIUM_SCYTHE);
                         entries.add(BeaconatedItems.GILDED_DIARY);

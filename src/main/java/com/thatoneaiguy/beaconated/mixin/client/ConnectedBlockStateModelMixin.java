@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.thatoneaiguy.beaconated.blocks.BeaconMachinery;
 import com.thatoneaiguy.beaconated.init.BeaconatedBlocks;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.EnchantingTableBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockRenderView;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,7 +21,7 @@ public class ConnectedBlockStateModelMixin {
         if (state.isOf(BeaconatedBlocks.VIBRANIUM_BLOCK))
             return instance.calculate(world,pos,state,(origin, _, mutable, appearanceState, _) ->
                     origin.toImmutable().subtract(mutable).getY() == -1 ?
-                            appearanceState.getBlock() instanceof BeaconMachinery :
+                            appearanceState.getBlock() instanceof BeaconMachinery || appearanceState.getBlock() instanceof EnchantingTableBlock :
                             appearanceState.isOf(BeaconatedBlocks.VIBRANIUM_BLOCK)
             );
         return original.call(instance, world, pos, state);

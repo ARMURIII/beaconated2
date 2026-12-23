@@ -4,7 +4,9 @@ import com.eightsidedsquare.zine.client.atlas.AtlasEvents;
 import com.eightsidedsquare.zine.client.atlas.ConnectedTexturesAtlasSource;
 import com.eightsidedsquare.zine.client.item.ItemModelEvents;
 import com.eightsidedsquare.zine.client.model.ModelEvents;
+import com.eightsidedsquare.zine.client.trim.ArmorTrimRegistry;
 import com.thatoneaiguy.beaconated.init.BeaconatedBlocks;
+import com.thatoneaiguy.beaconated.init.BeaconatedItems;
 import com.thatoneaiguy.beaconated.network.ItemJugglingTargetPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -35,6 +37,8 @@ public class BeaconatedClient implements ClientModInitializer {
         ItemModelEvents.ADD_UNBAKED.register(assetCollector ->
             assetCollector.accept(BeaconatedBlocks.VIBRANIUM_BLOCK.asItem(), ItemModels.basic(ModelIds.getBlockModelId(BeaconatedBlocks.VIBRANIUM_BLOCK)))
         );
+
+        ArmorTrimRegistry.registerMaterial(BeaconatedItems.VIBRANIUM_TRIM_MATERIAL);
 
         ClientPlayNetworking.registerGlobalReceiver(
                 ItemJugglingTargetPayload.ID, (payload, context) -> {

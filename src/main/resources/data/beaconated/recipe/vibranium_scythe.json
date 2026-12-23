@@ -1,16 +1,9 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "vvv",
-    "v /",
-    "  /"
-  ],
-  "key": {
-    "v": "beaconated:vibranium_ingot",
-    "/": "minecraft:stick"
-  },
+  "type": "minecraft:smithing_transform",
+  "addition": "beaconated:vibranium_ingot",
+  "base": "minecraft:diamond_hoe",
   "result": {
-    "id": "beaconated:vibranium_scythe",
-    "count": 1
-  }
+    "id": "beaconated:vibranium_scythe"
+  },
+  "template": "beaconated:vibranium_upgrade_smithing_template"
 }

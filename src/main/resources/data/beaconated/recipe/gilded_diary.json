@@ -1,15 +1,14 @@
 {
-  "type": "minecraft:smithing_transform",
-  "base": {
-    "item": "minecraft:book"
-  },
-  "addition": {
-    "item": "minecraft:gold_ingot"
-  },
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:paper",
+    "beaconated:vibranium_ingot"
+  ],
   "result": {
-    "item": "beaconated:gilded_diary"
-  },
-  "template": {
-    "tag": "minecraft:trim_templates"
+    "count": 1,
+    "id": "beaconated:gilded_diary"
   }
 }

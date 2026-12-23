@@ -15,9 +15,9 @@ public class VibraniumChomper extends VibraniumMachineryBlock implements BeaconM
     public void tick(World world, BlockPos blockPos, BlockState blockState, int intensity) {
         if (intensity <= 0)
             return;
-        if ((world.getTime()+blockPos.hashCode()) % Math.floor(25/MathHelper.sqrt(intensity)) == 0)
+        if (Math.round(world.getTime()+blockPos.hashCode()*60/9f) % Math.floor(60/MathHelper.sqrt(intensity)) == 0)
             world.getPlayers().forEach(player -> {
-                if (player.getBlockPos().isWithinDistance(blockPos, 32*intensity)) {
+                if (player.getBlockPos().isWithinDistance(blockPos, 8*intensity)) {
                     if (BeaconatedItems.VIBRANIUM_PENDANT.equipped(player)) {
                         var chomper = new EvokerFangsEntity(world, player.getX(), player.getY(), player.getZ(), world.getRandom().nextBetween(-180,180),0,null);
                         var y = player.getY();

@@ -1,5 +1,7 @@
 package com.thatoneaiguy.beaconated.items;
 
+import dev.emi.trinkets.api.SlotReference;
+import dev.emi.trinkets.api.TrinketEnums;
 import dev.emi.trinkets.api.TrinketItem;
 import dev.emi.trinkets.api.TrinketsApi;
 import net.minecraft.block.DispenserBlock;
@@ -19,7 +21,12 @@ public class VibraniumPendant extends TrinketItem {
         DispenserBlock.registerBehavior(this,this::dispense);
     }
 
-    protected ItemStack dispense(BlockPointer pointer,ItemStack stack) {
+    @Override
+    public TrinketEnums.DropRule getDropRule(ItemStack stack, SlotReference slot, LivingEntity entity) {
+        return TrinketEnums.DropRule.DROP;
+    }
+
+    protected ItemStack dispense(BlockPointer pointer, ItemStack stack) {
         BlockPos blockPos = pointer.pos().offset(pointer.state().get(DispenserBlock.FACING));
         //noinspection resource
         List<LivingEntity> list = pointer.world().getEntitiesByClass(LivingEntity.class, new Box(blockPos), _ -> true);

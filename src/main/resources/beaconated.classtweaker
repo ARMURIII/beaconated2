@@ -1,5 +1,5 @@
 classTweaker v2 named
 
 accessible class net/minecraft/client/gui/hud/InGameHud$HeartType
-extendable class net/minecraft/entity/attribute/EntityAttributeModifier
+accessible class net/minecraft/client/render/model/BlockStatesLoader$LoadedBlockStateDefinition
 extend-enum net/minecraft/component/type/AttributeModifiersComponent$Display$Type BEACONATED_PENDANT

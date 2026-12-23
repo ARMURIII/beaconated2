@@ -5,10 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.thatoneaiguy.beaconated.blocks.BeaconMachinery;
+import com.thatoneaiguy.beaconated.blocks.VibraniumBlock;
 import com.thatoneaiguy.beaconated.mixin.accessor.BeaconBlockEntityAccessor;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BeaconBlockEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,7 +53,23 @@ public class BeaconBlockEntityMixin {
         if (machineryPos != null && entity.getBeamSegments() != null && !entity.getBeamSegments().isEmpty())
             if (world.getBlockState(machineryPos).getBlock() instanceof BeaconMachinery machinery)
                 //noinspection DataFlowIssue
-                machinery.tick(world, machineryPos, world.getBlockState(machineryPos), ((BeaconBlockEntityMixin)(Object)entity).level+1);
+                machinery.tick(world, machineryPos, world.getBlockState(machineryPos), ((BeaconBlockEntityMixin)(Object)entity).level);
 
+    }
+
+    @WrapOperation(method = "applyPlayerEffects",at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/Box;stretch(DDD)Lnet/minecraft/util/math/Box;"))
+    private static Box beaconated$vibraniumExpands(Box instance, double x, double y, double z, Operation<Box> original,@Local(argsOnly = true) World world, @Local(argsOnly = true) BlockPos pos) {
+        if (world.getBlockEntity(pos) instanceof BeaconBlockEntity entity) {
+            var machineryPos = ((BeaconBlockEntityMixin)(Object)entity).beaconated$machinery;
+            if (machineryPos != null) {
+                var level = VibraniumBlock.BLOCK2LEVEL.getOrDefault(VibraniumBlock.BLOCK2LEVEL.keySet().stream().filter(machineryPos::equals).findAny().orElse(machineryPos), 0);
+                instance = instance.expand(level*10,0,level*10);
+                if (level >= 4)
+                    return instance
+                            .withMinY(world.getBottomY())
+                            .withMaxY(world.getHeight());
+            }
+        }
+        return original.call(instance, x, y, z);
     }
 }

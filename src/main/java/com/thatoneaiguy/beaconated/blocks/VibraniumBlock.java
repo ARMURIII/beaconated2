@@ -1,14 +1,16 @@
 package com.thatoneaiguy.beaconated.blocks;
 
-import com.thatoneaiguy.beaconated.mixin.accessor.ServerWorldAccessor;
 import net.minecraft.block.*;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LightningEntity;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class VibraniumBlock extends Block implements BeaconMachinery {
 
@@ -16,42 +18,92 @@ public class VibraniumBlock extends Block implements BeaconMachinery {
         super(settings);
     }
 
-    public void tick(World world, BlockPos blockPos, BlockState blockState, int intensity) {
-        tickVibraniumBlocks(world,blockPos,blockState,intensity);
-        propagate(world,blockPos,blockState,intensity);
+    public static Map<BlockPos,Integer> BLOCK2LEVEL = new ConcurrentHashMap<>(); // stores the level at the first Vibranium Block
+
+    public static Map<BlockPos, List<BlockPos>> BLOCK2TABLES = new ConcurrentHashMap<>(); // stores the level at the first Vibranium Block
+
+    @Override
+    protected void scheduledTick(BlockState state, ServerWorld world, BlockPos blockPos, Random random) {
+        super.scheduledTick(state, world, blockPos, random);
+        var posKey = BLOCK2TABLES.keySet().stream().filter(pos->pos.equals(blockPos)).findAny().orElse(blockPos);
+        BLOCK2TABLES.remove(posKey);
     }
 
-    public void propagate(World world, BlockPos pos, @SuppressWarnings("unused") BlockState state, int intensity) {
-        if (world.getBlockState(pos.up()).getBlock() instanceof BeaconMachinery machinery) {
-            machinery.tick(world, pos.up(), world.getBlockState(pos.up()),intensity-1);
-        } else {
-            if (intensity < 4)
-                return;
-            Vec3d centerPos = pos.toCenterPos();
-            if (world.getTime() % Math.floor((40/MathHelper.sqrt(intensity))) == 0 && world.random.nextInt(4) == 0) {
-                LightningEntity lightning = new LightningEntity(EntityType.LIGHTNING_BOLT, world);
-                if (world instanceof ServerWorld serverWorld)
-                    centerPos = ((ServerWorldAccessor)serverWorld).beaconated$getLightningRodPos(pos).map(BlockPos::toCenterPos).orElse(centerPos);
-                lightning.setPosition(centerPos);
-                world.spawnEntity(lightning);
+    public void tick(World world, BlockPos blockPos, BlockState blockState, int intensity) {
+        if (world.getTime() % 1200L == 0L) {
+            BLOCK2LEVEL.clear();
+            BLOCK2TABLES.clear();
+        } // to not overload the memory, cleared every minute
+
+        if (!world.getBlockTickScheduler().isQueued(blockPos,this))
+            world.scheduleBlockTick(blockPos,this,5);
+
+        var posKey = BLOCK2LEVEL.keySet().stream().filter(pos->pos.equals(blockPos)).findAny().orElse(blockPos);
+        if (world.getTime() % 40L == 0L || BLOCK2LEVEL.keySet().stream().noneMatch(pos->pos.equals(blockPos)))
+            BLOCK2LEVEL.put(posKey,updateLevel(world,blockPos.getX(),blockPos.getY(),blockPos.getZ()));
+        var level = BLOCK2LEVEL.getOrDefault(posKey,0);
+
+        BLOCK2TABLES.remove(posKey); // the key should be the same even tho we take the one from the other map
+
+        if (level < 0)
+            return;
+        for(int x = blockPos.getX()-level; x <= blockPos.getX()+level; ++x) {
+            for(int z = blockPos.getZ()-level; z <= blockPos.getZ()+level; ++z) {
+                var y = blockPos.getY()+level+1;
+                while (world.isInHeightLimit(y)) {
+                    var currentPos = new BlockPos(x,y,z);
+                    if (world.getBlockState(currentPos).isOf(this)) {
+                        y++;// if block, conducts power to top machinery
+                        continue;
+                    }
+                    if (level<=intensity && world.getBlockState(currentPos).getBlock() instanceof BeaconMachinery machinery) {
+                        machinery.tick(world, currentPos, world.getBlockState(currentPos), intensity - level + 1);
+                        if (world instanceof ServerWorld serverWorld && world.getTime() % 40 == 0)
+                            serverWorld.spawnParticles(ParticleTypes.END_ROD,
+                                    currentPos.toCenterPos().x,currentPos.toCenterPos().y,currentPos.toCenterPos().z,
+                                    (intensity-level+1)*2,.5f,.5f,.5f,0f
+                            );
+                        break;
+                    } else if (world.getBlockState(currentPos).getBlock() instanceof EnchantingTableBlock) {
+                        var list = BLOCK2TABLES.getOrDefault(posKey,new ArrayList<>());
+                        list.add(currentPos);
+                        BLOCK2TABLES.put(posKey,list);
+                        if (world instanceof ServerWorld serverWorld && world.getTime() % 40 == 0)
+                            serverWorld.spawnParticles(ParticleTypes.END_ROD,
+                                    currentPos.toCenterPos().x,currentPos.toCenterPos().y,currentPos.toCenterPos().z,
+                                    level*2+1,.5f,.5f,.5f,0f
+                            );
+                        break;
+                    } else break; // unknown block
+                }
             }
+            var list = BLOCK2TABLES.getOrDefault(posKey,new ArrayList<>());
+            BLOCK2TABLES.put(posKey,list); // makes sure it's initialized
         }
     }
 
-    protected void tickVibraniumBlocks(World world, BlockPos blockPos, BlockState blockState, int intensity) {
-        propagateBlock(world, blockPos.north(), blockState, intensity);
-        propagateBlock(world, blockPos.north().east(), blockState, intensity);
-        propagateBlock(world, blockPos.east(), blockState, intensity);
-        propagateBlock(world, blockPos.south().east(), blockState, intensity);
-        propagateBlock(world, blockPos.south(), blockState, intensity);
-        propagateBlock(world, blockPos.south().west(), blockState, intensity);
-        propagateBlock(world, blockPos.west(), blockState, intensity);
-        propagateBlock(world, blockPos.north().west(), blockState, intensity);
-    }
+    private int updateLevel(World world, int x, int y, int z) {
+        int i = 0;
 
-    protected static void propagateBlock(World world, BlockPos blockPos, BlockState blockState, int intensity) {
-        if (world.getBlockState(blockPos).getBlock() instanceof VibraniumBlock machinery && !(world.getBlockState(blockPos.down()).getBlock() instanceof VibraniumBlock))
-            machinery.propagate(world, blockPos, blockState, intensity);
+        for(int j = 0; j <= 4; i = j++) {
+            int k = y + j;
+            if (world.isOutOfHeightLimit(k))
+                break;
+
+            boolean failed = true;
+
+            check: for(int l = x - j; l <= x + j; ++l) {
+                for(int m = z - j; m <= z + j; ++m) {
+                    if (!(failed = world.getBlockState(new BlockPos(l, k, m)).isOf(this)))
+                        break check;
+                }
+            }
+
+            if (!failed)
+                break;
+        }
+
+        return i;
     }
 }
 

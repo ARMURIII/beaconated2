@@ -3,8 +3,11 @@
   "package": "com.thatoneaiguy.beaconated.mixin",
   "compatibilityLevel": "JAVA_22",
   "mixins": [
+    "AbstractBlockMixin",
     "AttributeModifiersComponentMixin",
     "BeaconBlockEntityMixin",
+    "BlockMixin",
+    "EnchantingTableBlockMixin",
     "EnchantmentHelperMixin",
     "EnchantmentScreenHandlerMixin",
     "EntityMixin",
@@ -15,6 +18,7 @@
     "StatusEffectUtilMixin",
     "accessor.BeaconBlockEntityAccessor",
     "accessor.BeaconBlockEntityAccessor$BeaconBlockEntityBeamSegmentAccessor",
+    "accessor.BlockAccessor",
     "accessor.ServerWorldAccessor",
     "client.ConnectedBlockStateModelMixin"
   ],
@@ -22,8 +26,10 @@
     "accessor.ClientPlayerEntityAccessor",
     "client.BeaconBlockEntityRendererMixin",
     "client.BipedEntityModelMixin",
+    "client.BlockStatesLoaderMixin",
     "client.InGameHudMixin",
-    "client.StatusEffectsDisplayMixin"
+    "client.StatusEffectsDisplayMixin",
+    "client.TrinketFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
