@@ -1,7 +1,7 @@
 ![Logo](https://github.com/ARMURIII/beaconated2/blob/1.21.11/beaconated.png?raw=true)
 
-### A Fabric mod that adds machinery powered by beacons.
-The mod adds a new alloy: Vibranium. This new alloy can be used to make machines powered by beacons.
+### A Fabric mod that harness the power of beacon.
+The mod adds a new alloy: Vibranium. This new alloy permits the full use of beacon power!
 
 ---
 # Current Features :
@@ -10,8 +10,8 @@ The mod adds a new alloy: Vibranium. This new alloy can be used to make machines
 - They are used in all the mod's crafting recipes 
 ### ![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/vibranium_block.png?raw=true) Vibranium Block
 - A beacon beam will stop on the block, powering it. The vibranium block will then conduct the power.
-- To increase the range of the beacon, you can arrange the vibranium blocks into an upside down beacon, each layer is +10 blocks in every direction.
-  ![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/beacon.png?raw=true)
+- To increase the range of the beacon, you can arrange the vibranium blocks into an upside down beacon, each layer is +10 blocks.
+![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/beacon.png?raw=true)
 ### Vibranium Illuminator
 - Any nearby player will gain glowing. Radius varies
 ### Vibranium Chomper
@@ -19,15 +19,18 @@ The mod adds a new alloy: Vibranium. This new alloy can be used to make machines
 ### Vibranium Philter
 - Any nearby player will be given a random bad potion effect. Radius varies
 
-*All machinery needs to be powered by a beacon, either directly powered by it, or powered by. They will only target player wearing a Vibranium Pendant*
+_All machinery needs to be powered by a beacon. Each layer of the vibranium reversed pyramid makes the machinery stronger They will only target players wearing a Vibranium Pendant_
 
 ### ![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/vibranium_pendant.png?raw=true) Vibranium Pendant
 - Machinery can only target player wearing the pendant
 ### ![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/gilded_diary.png?raw=true) Gilded Diary
 - Can be enchanted like a regular book, however, it only gives treasure enchantments including curses.
 ### ![](https://github.com/ARMURIII/beaconated2/blob/1.21.11/pictures/vibranium_scythe.png?raw=true) Vibranium Scythe
-- Big scythe
-- Improves with the Vibranium Illuminator
+- Improves when the player is illuminated by a Vibranium Illuminator
+- Can reap mobs and items to the wielder
+- Can be enchanted with **Juggling**: 
+  - Reaping airborne items causes them to be shot at nearby mobs.
+  - You can drop items from your offhand while holding an enchanted scythe.
 
 ---
 # FAQ

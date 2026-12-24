@@ -20,7 +20,8 @@ public class VibraniumBlock extends Block implements BeaconMachinery {
 
     public static Map<BlockPos,Integer> BLOCK2LEVEL = new ConcurrentHashMap<>(); // stores the level at the first Vibranium Block
 
-    public static Map<BlockPos, List<BlockPos>> BLOCK2TABLES = new ConcurrentHashMap<>(); // stores the level at the first Vibranium Block
+    public static Map<BlockPos, List<BlockPos>> BLOCK2TABLES = new ConcurrentHashMap<>(); // stores the table pos at the first Vibranium Block
+    // using maps is better so the block doesn't need to be a Block Entity, since only the first one has data.
 
     @Override
     protected void scheduledTick(BlockState state, ServerWorld world, BlockPos blockPos, Random random) {
@@ -49,7 +50,7 @@ public class VibraniumBlock extends Block implements BeaconMachinery {
             return;
         for(int x = blockPos.getX()-level; x <= blockPos.getX()+level; ++x) {
             for(int z = blockPos.getZ()-level; z <= blockPos.getZ()+level; ++z) {
-                var y = blockPos.getY()+level+1;
+                var y = blockPos.getY()+level;
                 while (world.isInHeightLimit(y)) {
                     var currentPos = new BlockPos(x,y,z);
                     if (world.getBlockState(currentPos).isOf(this)) {
@@ -83,27 +84,36 @@ public class VibraniumBlock extends Block implements BeaconMachinery {
     }
 
     private int updateLevel(World world, int x, int y, int z) {
-        int i = 0;
+        int level = 0;
 
-        for(int j = 0; j <= 4; i = j++) {
-            int k = y + j;
-            if (world.isOutOfHeightLimit(k))
+        for(int j = 1; j <= 4; level = j++) {
+            if (checkBlock(world,x,y+j-1,z,j))
                 break;
+        }
+        if (level == 4)
+            return level;
 
-            boolean failed = true;
-
-            check: for(int l = x - j; l <= x + j; ++l) {
-                for(int m = z - j; m <= z + j; ++m) {
-                    if (!(failed = world.getBlockState(new BlockPos(l, k, m)).isOf(this)))
-                        break check;
-                }
-            }
-
-            if (!failed)
+        for(int j = 0; j <= 4; level = Math.max(level,j++)) {
+            if (checkBlock(world,x,y+j,z,j))
                 break;
         }
 
-        return i;
+        return level;
+    }
+
+    private boolean checkBlock(World world, int x, int y, int z, int j) {
+        if (world.isOutOfHeightLimit(y))
+            return true;
+
+        boolean failed = true;
+
+        check: for(int l = x - j; l <= x + j; ++l) {
+            for(int m = z - j; m <= z + j; ++m) {
+                if (!(failed = world.getBlockState(new BlockPos(l, y, m)).isOf(this)))
+                    break check;
+            }
+        }
+        return !failed;
     }
 }
 
